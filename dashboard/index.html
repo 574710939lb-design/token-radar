@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Token Launch Radar</h1>
+  <p id="subtitle">Ranking pre-token protocols by implied launch value.</p>
+  <p id="model-line"></p>
+</header>
+<section id="controls">
+  <input id="q" type="search" placeholder="Filter by name or slug…" aria-label="Filter by name">
+  <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+  <label><input id="wl" type="checkbox"> Watchlist only</label>
+  <button id="toggle-all" type="button">Show all 200</button>
+  <span id="count"></span>
+</section>
+<main>
+  <table id="board">
+    <thead><tr>
+      <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+      <th>Chains</th><th data-k="tvl_usd">TVL</th><th data-k="change_7d">7d</th>
+      <th data-k="launch_odds">Launch odds</th><th data-k="implied_value_usd">Implied value</th>
+      <th title="Unhyped / Demand / Tradability">U / D / T</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="empty" hidden>No protocols match the filter.</p>
+</main>
+<section id="detail" hidden>
+  <h2 id="d-name"></h2>
+  <p id="d-meta"></p>
+  <h3>Why this value</h3>
+  <dl id="d-model"></dl>
+  <h3>Three dimensions (0–100)</h3>
+  <div id="d-scores"></div>
+  <h3>How to farm it</h3>
+  <ol id="d-steps"></ol>
+  <p class="note">Implied value is this radar's own estimate from the snapshot's figures, not a
+  price and not a prediction that a token will launch. A protocol "records no token"
+  when its DefiLlama record carries none; that is not proof it has none.</p>
+  <button id="d-close" type="button">Close detail</button>
+</section>
+<footer>
+  <p>Data: DefiLlama protocol snapshot, <span id="asof"></span>. Model: implied value =
+  comps value from TVL &times; launch odds (category &times; age cohort) &times; 7-day
+  growth tilt. Values are whole US dollars; ranks are consecutive by value.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
